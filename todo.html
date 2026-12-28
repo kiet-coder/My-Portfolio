@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do List | Brian Kibet</title>
+<style>
+body { font-family: Arial; background: #0f172a; text-align: center; color: white; padding: 20px; }
+.box { background: white; color: #111; max-width: 400px; margin: auto; padding: 25px; border-radius: 15px; text-align: left; }
+input { width: 65%; padding: 10px; font-size: 16px; border-radius: 8px; border: 2px solid #ddd; }
+button { padding: 10px 15px; font-size: 16px; background: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; }
+li { background: #eef4ff; padding: 10px; margin: 8px 0; border-radius: 8px; list-style: none; display: flex; justify-content: space-between; }
+li.done { text-decoration: line-through; opacity: 0.6; }
+a { color: #007bff; }
+.del { background: #ff4444; padding: 5px 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2 style="text-align:center;">Brian's To-Do List ✅</h2>
+<input id="task" placeholder="e.g. Study JavaScript...">
+<button onclick="addTask()">Add</button>
+<ul id="list"></ul>
+</div>
+<p><a href="index.html">← Back to Portfolio</a></p>
+<script>
+function addTask(){
+  var t = document.getElementById('task').value;
+  if(t == '') return;
+  var li = document.createElement('li');
+  li.innerHTML = '<span onclick="this.parentElement.classList.toggle(\'done\')">' + t + '</span> <button class="del" onclick="this.parentElement.remove()">X</button>';
+  document.getElementById('list').appendChild(li);
+  document.getElementById('task').value = '';
+}
+</script>
+</body>
+</html>
