@@ -1,47 +1,81 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Brian Kibet | IT Student</title>
+<title>Brian Kibet | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body { font-family: Arial, sans-serif; background: #0f172a; color: white; text-align: center; padding: 20px; margin: 0; }
-.card { background: white; color: #111; max-width: 600px; margin: auto; padding: 30px; border-radius: 15px; }
-h1 { color: #007bff; }
-.subtitle { color: #555; font-weight: bold; }
-ul { list-style: none; padding: 0; }
-li { background: #eef4ff; margin: 8px; padding: 10px; border-radius: 8px; color: #111; }
-.profile { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid #007bff; } 
-.button { display: inline-block; margin-top: 15px; background: #007bff; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: white; }
+.hero { background: linear-gradient(135deg, #007bff, #7c3aed); text-align: center; padding: 50px 20px 40px; }
+.hero img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.hero h1 { font-size: 32px; margin-top: 15px; }
+.hero p { opacity: 0.9; margin-top: 8px; font-size: 17px; }
+.container { max-width: 800px; margin: auto; padding: 20px; }
+.card { background: #1e293b; padding: 25px; border-radius: 15px; margin-bottom: 20px; }
+.card h2 { color: #60a5fa; margin-bottom: 12px; }
+.skill { background: #007bff; display: inline-block; padding: 7px 14px; border-radius: 20px; margin: 4px; font-size: 14px; }
+.project { background: #0f172a; padding: 18px; border-radius: 12px; margin-bottom: 12px; border-left: 4px solid #007bff; }
+.project a { color: #60a5fa; text-decoration: none; font-weight: bold; font-size: 18px; }
+.project p { color: #cbd5e1; margin-top: 6px; }
+.btn { background: #25D366; color: white; padding: 13px 25px; border-radius: 10px; text-decoration: none; display: inline-block; font-weight: bold; margin-top: 10px; }
+a { color: #60a5fa; }
+.footer { text-align: center; padding: 20px; color: #94a3b8; font-size: 14px; }
 </style>
 </head>
 <body>
-<div class="card">
-<img src="IMG-20261228-WA0010.jpg" class="profile">
-<h1>Hi, I'm Brian Kibet</h1>
-<p class="subtitle">IT Student at Meru University | Aspiring Web Developer</p>
-<p>Welcome to my portfolio. I'm learning to build websites and apps that solve real problems in Kenya.</p>
-<h2>Skills I'm Learning</h2>
-<ul>
-<li>HTML & CSS</li>
-<li>JavaScript</li>
-<li>Git & GitHub</li>
-<li>Python</li>
-</ul>
-<h2>My Projects</h2>
-<p><b>1. My Portfolio Website</b> - This website! Built with HTML, CSS and hosted on GitHub Pages.</p>
-<p><b>2.<a href="calculator.html">My Calculator App</a>a></b>-A working calculator built with JavaScript. Click to try it!</p>
-<p><b>3.<a href="todo.html">My To-Do List Apps</a></b>-Add tasks, tap to mark, X to delete. built with JavaScript.</p>
-<p><i>More projects coming soon...</i></p>
-<h2>Contact Me</h2>
-<p>GitHub: <a href="https://github.com/kiet-coder">github.com/kiet-coder</a></p>
-<p>University: Meru University of Science and Technology</p>
-<a class="button" href="https://github.com/kiet-coder">View My GitHub</a>
+
+<div class="hero">
+<img src="profile.jpg" alt="Brian Kibet">
+<h1>Brian Kibet</h1>
+<p>Computer Science Student | Aspiring Software Developer</p>
+<p>📍 Meru University of Science and Technology</p>
 </div>
+
+<div class="container">
+
+<div class="card">
+<h2>👋 About Me</h2>
+<p>Hi! I'm Brian, a Computer Science student at Meru University of Science and Technology. I love building websites and web apps that actually work. I'm learning HTML, CSS and JavaScript and building real projects.</p>
+</div>
+
+<div class="card">
+<h2>🛠️ My Skills</h2>
+<span class="skill">HTML</span>
+<span class="skill">CSS</span>
+<span class="skill">JavaScript</span>
+<span class="skill">GitHub</span>
+<span class="skill">Git</span>
+</div>
+
+<div class="card">
+<h2>💻 My Projects</h2>
+<div class="project">
+<a href="index.html">1. My Portfolio Website</a>
+<p>This website! Built with HTML, CSS and hosted on GitHub Pages.</p>
+</div>
+<div class="project">
+<a href="calculator.html">2. My Calculator App 🧮</a>
+<p>A working calculator built with JavaScript. Click to try it!</p>
+</div>
+<div class="project">
+<a href="todo.html">3. My To-Do List App ✅</a>
+<p>Add tasks, tap to mark done, X to delete. Built with JavaScript.</p>
+</div>
+</div>
+
+<div class="card">
 <h2>📞 Contact Me</h2>
 <p>Want to work with me or see more of my projects?</p>
-<p><a href="https://wa.me/254791037126" style="background: #25D366; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: bold;">💬 WhatsApp Me</a></p>
-<p>📧 Email: <a href="mailto:kipsyobu@gmail.com">kipsyobu@gmail.com</a></p>
+<a class="btn" href="https://wa.me/254791037126">💬 WhatsApp Me</a>
+<p style="margin-top:15px;">📧 Email: <a href="mailto:kipsyobu@gmail.com">kipsyobu@gmail.com</a></p>
 <p>🐙 GitHub: <a href="https://github.com/kiet-coder">github.com/kiet-coder</a></p>
 <p>🎓 Meru University of Science and Technology - BSc Computer Science</p>
+</div>
+
+</div>
+
+<div class="footer">© 2026 Brian Kibet. Built with ❤️ and Code.</div>
+
 </body>
 </html>
   
