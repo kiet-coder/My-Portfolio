@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rock Paper Scissors | Brian Kibet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial; background: #0f172a; color: white; text-align: center; padding: 20px; }
+.box { background: white; color: #111; max-width: 420px; margin: auto; padding: 25px; border-radius: 15px; }
+button { font-size: 40px; padding: 15px; margin: 8px; border: none; border-radius: 12px; cursor: pointer; background: #eef4ff; }
+#result { font-size: 20px; font-weight: bold; margin: 15px 0; }
+a { color: #007bff; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>✊✋✌️ Rock Paper Scissors</h2>
+<p>Play against the computer!</p>
+<p>Score - You: <span id="you">0</span> | Computer: <span id="comp">0</span></p>
+<button onclick="play('✊')">✊</button>
+<button onclick="play('✋')">✋</button>
+<button onclick="play('✌️')">✌️</button>
+<p id="result">Choose one to start!</p>
+<button onclick="reset()" style="font-size:16px; background:#007bff; color:white; padding:10px 20px;">Reset Game</button>
+</div>
+<p><a href="index.html">← Back to Portfolio</a></p>
+<script>
+let y=0, c=0;
+function play(user){
+  let choices=['✊','✋','✌️'];
+  let compChoice = choices[Math.floor(Math.random()*3)];
+  let res='';
+  if(user==compChoice) res='Draw! 🤝';
+  else if((user=='✊'&&compChoice=='✌️')||(user=='✋'&&compChoice=='✊')||(user=='✌️'&&compChoice=='✋')){ res='You Win! 🎉'; y++; }
+  else { res='Computer Wins! 😅'; c++; }
+  document.getElementById('you').innerText=y;
+  document.getElementById('comp').innerText=c;
+  document.getElementById('result').innerText='You: '+user+' vs Computer: '+compChoice+' - '+res;
+}
+function reset(){ y=0; c=0; document.getElementById('you').innerText=0; document.getElementById('comp').innerText=0; document.getElementById('result').innerText='Choose one to start!'; }
+</script>
+</body>
+</html>
