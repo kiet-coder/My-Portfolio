@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz App | Brian Kibet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial; background: #0f172a; color: white; text-align: center; padding: 20px; }
+.box { background: white; color: #111; max-width: 450px; margin: auto; padding: 25px; border-radius: 15px; text-align: left; }
+button { display: block; width: 100%; padding: 12px; margin: 8px 0; font-size: 16px; border: 2px solid #ddd; border-radius: 10px; background: #eef4ff; cursor: pointer; }
+button:hover { background: #007bff; color: white; }
+#next { background: #007bff; color: white; border: none; font-weight: bold; }
+a { color: #007bff; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2 style="text-align:center;">🧠 Brian's Quiz App</h2>
+<p id="question" style="font-size:18px; font-weight:bold;">Loading...</p>
+<div id="options"></div>
+<button id="next" onclick="nextQ()" style="display:none;">Next Question →</button>
+<p id="score" style="text-align:center; font-weight:bold;"></p>
+</div>
+<p><a href="index.html">← Back to Portfolio</a></p>
+<script>
+const quiz = [
+{q:"What is the capital of Kenya?", o:["Mombasa","Nairobi","Kisumu","Nakuru"], a:1},
+{q:"Which language runs in the browser?", o:["Python","Java","JavaScript","C++"], a:2},
+{q:"What does HTML stand for?", o:["Hyper Text Markup Language","High Tech Machine Language","Hyperlink Text Mode Language","Home Tool Markup Language"], a:0},
+{q:"What is 5 x 5?", o:["20","25","30","15"], a:1},
+{q:"Which is the largest planet?", o:["Mars","Earth","Jupiter","Venus"], a:2}
+];
+let current=0, score=0;
+function showQ(){
+  document.getElementById('question').innerText = (current+1) + '. ' + quiz[current].q;
+  let html='';
+  quiz[current].o.forEach((opt,i)=>{ html += `<button onclick="check(${i},this)">${opt}</button>`; });
+  document.getElementById('options').innerHTML=html;
+  document.getElementById('next').style.display='none';
+  document.getElementById('score').innerText='';
+}
+function check(i,btn){
+  if(i==quiz[current].a){ btn.style.background='#25D366'; btn.style.color='white'; score++; }
+  else { btn.style.background='#ff4444'; btn.style.color='white'; }
+  let btns=document.querySelectorAll('#options button');
+  btns.forEach(b=>b.disabled=true);
+  document.getElementById('next').style.display='block';
+}
+function nextQ(){
+  current++;
+  if(current<quiz.length) showQ();
+  else {
+    document.getElementById('question').innerText='Quiz Finished! 🎉';
+    document.getElementById('options').innerHTML='';
+    document.getElementById('next').style.display='none';
+    document.getElementById('score').innerText='Your Score: '+score+' / '+quiz.length + (score==quiz.length ? ' - PERFECT! 🏆' : score>=3 ? ' - Good Job! 👍' : ' - Try Again! 💪');
+  }
+}
+showQ();
+</script>
+</body>
+</html>
