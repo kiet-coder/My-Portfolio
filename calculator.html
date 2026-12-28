@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator | Brian Kibet</title>
+<style>
+body { font-family: Arial; background: #0f172a; text-align: center; color: white; padding: 20px; }
+.box { background: white; color: #111; max-width: 320px; margin: auto; padding: 20px; border-radius: 15px; }
+#display { width: 90%; font-size: 28px; padding: 10px; text-align: right; margin-bottom: 15px; border-radius: 8px; border: 2px solid #ddd; }
+button { width: 65px; height: 55px; font-size: 20px; margin: 4px; border: none; border-radius: 8px; cursor: pointer; background: #eef4ff; }
+button.equal { background: #007bff; color: white; width: 140px; }
+a { color: #007bff; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Brian's Calculator 🧮</h2>
+<input id="display" readonly>
+<br>
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button onclick="add('/')">÷</button><br>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button onclick="add('*')">×</button><br>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button onclick="add('-')">-</button><br>
+<button onclick="add('0')">0</button><button onclick="add('.')">.</button><button onclick="clearD()">C</button><button onclick="add('+')">+</button><br>
+<button class="equal" onclick="calc()">= Calculate</button>
+</div>
+<p><a href="index.html">← Back to Portfolio</a></p>
+<script>
+function add(v){ document.getElementById('display').value += v; }
+function clearD(){ document.getElementById('display').value = ''; }
+function calc(){ try{ document.getElementById('display').value = eval(document.getElementById('display').value); }catch(e){ document.getElementById('display').value = 'Error'; } }
+</script>
+</body>
+</html>
